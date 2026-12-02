@@ -1,0 +1,351 @@
+/* Festival Themes: shared layer. Sits above page content, below Frappe/Bootstrap modals (1040+). */
+.ft-root {
+	position: fixed;
+	inset: 0;
+	z-index: 1035;
+	pointer-events: none;
+	overflow: hidden;
+	contain: layout style;
+}
+
+.ft-root.ft-hidden {
+	display: none;
+}
+
+.ft-root * {
+	box-sizing: border-box;
+}
+
+.ft-root .ft-svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+/* Only decorations that react to clicks take the pointer. */
+.ft-root .ft-clickable {
+	pointer-events: auto;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.ft-root .ft-particles,
+.ft-root .ft-layer {
+	position: absolute;
+	inset: 0;
+}
+
+/* ---------- thin top garland: stays within the top ~14px so header text stays readable ---------- */
+.ft-root .ft-garland {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 18px;
+	background-repeat: repeat-x;
+	background-size: 80px 18px;
+	filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+}
+
+.ft-root .ft-garland-item {
+	position: absolute;
+	display: block;
+	translate: -50% 0;
+}
+
+.ft-root .ft-garland-item svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* ---------- bottom-row decorations ---------- */
+.ft-root .ft-deco {
+	position: absolute;
+	bottom: 4px;
+	opacity: 0.9;
+	transition: opacity 0.25s;
+	filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+}
+
+.ft-root .ft-deco:hover {
+	opacity: 1;
+}
+
+.ft-root .ft-away {
+	opacity: 0 !important;
+	transform: translateY(30px) scale(0.6);
+	pointer-events: none !important;
+	transition: opacity 0.3s, transform 0.3s;
+}
+
+.ft-root .ft-back {
+	animation: ft-pop 0.6s ease-out;
+}
+
+@keyframes ft-pop {
+	0% { transform: translateY(30px) scale(0.6); }
+	70% { transform: translateY(-6px) scale(1.06); }
+	100% { transform: none; }
+}
+
+/* ---------- speech bubble ---------- */
+.ft-root .ft-bubble {
+	--nudge: 0px;
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 6px);
+	white-space: nowrap;
+	padding: 6px 11px;
+	border-radius: 12px;
+	background: #fff;
+	color: #b71c1c;
+	font: 600 13px/1.35 "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", "Noto Sans Tamil", "Latha", system-ui, -apple-system,
+		"Segoe UI", sans-serif;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+	opacity: 0;
+	transform: translate(calc(-50% + var(--nudge)), 6px) scale(0.85);
+	transform-origin: 50% 100%;
+	transition: opacity 0.25s, transform 0.25s;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.ft-root .ft-bubble::after {
+	content: "";
+	position: absolute;
+	left: calc(50% - 6px - var(--nudge));
+	bottom: -6px;
+	border: 6px solid transparent;
+	border-top-color: #fff;
+	border-bottom: 0;
+}
+
+.ft-root .ft-say > .ft-bubble {
+	opacity: 1;
+	transform: translate(calc(-50% + var(--nudge)), 0) scale(1);
+}
+
+/* ---------- thrown items ---------- */
+.ft-root .ft-burst-item {
+	position: absolute;
+	left: 0;
+	top: 0;
+	will-change: transform;
+	filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+	transition: opacity 0.8s;
+}
+
+.ft-root .ft-burst-item:hover {
+	filter: drop-shadow(0 0 6px rgba(255, 214, 0, 0.95));
+}
+
+.ft-root .ft-burst-item.ft-fade {
+	opacity: 0;
+}
+
+.ft-root .ft-burst-item.ft-open {
+	pointer-events: none;
+	animation: ft-item-open 0.7s ease-in forwards;
+}
+
+@keyframes ft-item-open {
+	0% { opacity: 1; }
+	40% { opacity: 1; filter: drop-shadow(0 0 12px #fff59d) brightness(1.3); }
+	100% { opacity: 0; }
+}
+
+/* ---------- reveal: what came out of the box ---------- */
+.ft-root .ft-reveal {
+	position: absolute;
+	width: 130px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	transform: translate(-50%, -100%);
+	animation: ft-reveal 3.2s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+	pointer-events: none;
+}
+
+.ft-root .ft-reveal-art {
+	width: 76px;
+	height: 76px;
+	filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)) drop-shadow(0 0 10px rgba(255, 236, 140, 0.8));
+	animation: ft-wiggle 0.5s ease-in-out 0.5s 3 alternate;
+}
+
+.ft-root .ft-reveal-label {
+	margin-top: 4px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.95);
+	color: #333;
+	font: 700 12px/1.35 "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+	white-space: nowrap;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes ft-reveal {
+	0% { transform: translate(-50%, -60%) scale(0.2); opacity: 0; }
+	14% { transform: translate(-50%, -135%) scale(1.15); opacity: 1; }
+	24% { transform: translate(-50%, -125%) scale(1); }
+	72% { transform: translate(-50%, -145%) scale(1); opacity: 1; }
+	100% { transform: translate(-50%, -200%) scale(0.9); opacity: 0; }
+}
+
+@keyframes ft-wiggle {
+	from { transform: rotate(-10deg); }
+	to { transform: rotate(10deg); }
+}
+
+/* ---------- confetti, sparkles, notes, ripples ---------- */
+.ft-root .ft-confetti {
+	position: absolute;
+	width: 7px;
+	height: 10px;
+	border-radius: 2px;
+	animation: ft-confetti 1.1s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+.ft-root .ft-confetti.ft-star-bit {
+	width: 10px;
+	height: 10px;
+	clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+@keyframes ft-confetti {
+	0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+	100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 40px)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+.ft-root .ft-sparkle {
+	--c: #ffd600;
+	position: absolute;
+	width: 9px;
+	height: 9px;
+	background: radial-gradient(circle, #fffde7 0%, var(--c) 45%, transparent 70%);
+	border-radius: 50%;
+	animation: ft-sparkle 1.1s ease-out forwards;
+}
+
+@keyframes ft-sparkle {
+	0% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+	100% { transform: translate(calc(-50% + var(--drift)), calc(-50% + 34px)) scale(0.2); opacity: 0; }
+}
+
+.ft-root .ft-note {
+	position: absolute;
+	font: 700 20px/1 system-ui, sans-serif;
+	text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+	opacity: 0;
+	animation: ft-note 2.2s ease-out forwards;
+}
+
+@keyframes ft-note {
+	0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+	15% { opacity: 1; }
+	100% { transform: translate(calc(-50% + var(--dx)), -90px) scale(1.15) rotate(12deg); opacity: 0; }
+}
+
+.ft-root .ft-ripple {
+	--c: #ffca28;
+	position: absolute;
+	width: 40px;
+	height: 16px;
+	border: 2px solid var(--c);
+	border-radius: 50%;
+	opacity: 0;
+	animation: ft-ripple 1.1s ease-out forwards;
+}
+
+@keyframes ft-ripple {
+	0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.9; }
+	100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+}
+
+/* ---------- flyers ---------- */
+.ft-root .ft-flyer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	visibility: hidden;
+	will-change: transform;
+	filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.25));
+}
+
+.ft-root .ft-flyer.ft-flying {
+	visibility: visible;
+}
+
+/* ---------- user toggle ---------- */
+.ft-toggle {
+	position: fixed;
+	left: 10px;
+	bottom: 10px;
+	z-index: 1036;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	border-radius: 50%;
+	background: #1f4e8c;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+	cursor: pointer;
+	opacity: 0.85;
+	transition: opacity 0.2s, transform 0.2s, background 0.2s;
+}
+
+.ft-toggle:hover,
+.ft-toggle:focus-visible {
+	opacity: 1;
+	transform: scale(1.08);
+}
+
+.ft-toggle:focus-visible {
+	outline: 2px solid #ffd54f;
+	outline-offset: 2px;
+}
+
+.ft-toggle.ft-sound-toggle {
+	bottom: 48px;
+}
+
+.ft-toggle.ft-toggle-off {
+	background: #6b7280;
+	opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ft-root *,
+	.ft-root.ft-root {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+/* Smoke puff (firecrackers, pumpkin). */
+.ft-root .ft-smoke {
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(150, 150, 160, 0.55), rgba(150, 150, 160, 0) 70%);
+	animation: ft-smoke 1.6s ease-out forwards;
+}
+
+@keyframes ft-smoke {
+	0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
+	100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 50px)) scale(2.6); opacity: 0; }
+}
+
+@media print {
+	.ft-root,
+	.ft-toggle {
+		display: none !important;
+	}
+}

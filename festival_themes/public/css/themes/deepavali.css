@@ -1,0 +1,258 @@
+/* Deepavali theme. Shared pieces live in festival_themes.css. */
+
+.ft-theme-deepavali .ft-bubble {
+	background: #fff8e1;
+	color: #ad1457;
+	border: 1px solid #ffb300;
+}
+
+.ft-theme-deepavali .ft-bubble::after {
+	border-top-color: #fff8e1;
+}
+
+/* ---------- thin string of tiny marigolds and diyas ---------- */
+.ft-theme-deepavali .ft-dv-garland {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18' viewBox='0 0 80 18'%3E%3Cpath d='M0 4 Q40 12 80 4' stroke='%23e65100' stroke-width='3' fill='none' stroke-dasharray='3 1.5'/%3E%3Cpath d='M0 4 Q40 12 80 4' stroke='%23ffb300' stroke-width='1.4' fill='none' stroke-dasharray='1.5 3'/%3E%3C/svg%3E");
+}
+
+.ft-theme-deepavali .ft-dv-marigold {
+	width: 6px;
+	height: 6px;
+	margin-top: -1px;
+}
+
+.ft-theme-deepavali .ft-dv-diya {
+	width: 8px;
+	height: 7px;
+	filter: drop-shadow(0 0 3px #ffb300);
+	animation: ft-dv-flicker 1.6s ease-in-out infinite;
+}
+
+@keyframes ft-dv-flicker {
+	0%, 100% { opacity: 1; }
+	40% { opacity: 0.7; }
+	60% { opacity: 0.95; }
+}
+
+/* ---------- warm glow along the bottom ---------- */
+.ft-theme-deepavali .ft-dv-glow {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 30px;
+	background: linear-gradient(to top, rgba(255, 152, 0, 0.2), rgba(255, 152, 0, 0));
+}
+
+/* ---------- rangoli ---------- */
+.ft-theme-deepavali .ft-rangoli {
+	left: 48px;
+	width: 104px;
+	height: 50px;
+}
+
+.ft-theme-deepavali .ft-rg {
+	transform-box: fill-box;
+	transform-origin: center;
+	transition: fill 0.5s;
+}
+
+.ft-theme-deepavali .ft-rg-a,
+.ft-theme-deepavali .ft-rg-b,
+.ft-theme-deepavali .ft-rg-c,
+.ft-theme-deepavali .ft-rg-d {
+	transition: fill 0.6s;
+}
+
+.ft-theme-deepavali .ft-bloom .ft-rg-1 { animation: ft-dv-bloom 0.7s ease-out 0.3s backwards; }
+.ft-theme-deepavali .ft-bloom .ft-rg-2 { animation: ft-dv-bloom 0.7s ease-out 0.15s backwards; }
+.ft-theme-deepavali .ft-bloom .ft-rg-3 { animation: ft-dv-bloom 0.7s ease-out backwards; }
+.ft-theme-deepavali .ft-bloom .ft-rg-4 { animation: ft-dv-bloom 0.6s ease-out backwards; }
+
+@keyframes ft-dv-bloom {
+	0% { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+	70% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+	100% { transform: scale(1) rotate(0); }
+}
+
+.ft-theme-deepavali .ft-pal-0 .ft-rg-a { fill: #e91e63; }
+.ft-theme-deepavali .ft-pal-0 .ft-rg-b { fill: #ff9800; }
+.ft-theme-deepavali .ft-pal-0 .ft-rg-c { fill: #ffeb3b; }
+.ft-theme-deepavali .ft-pal-0 .ft-rg-d { fill: #4caf50; }
+
+.ft-theme-deepavali .ft-pal-1 .ft-rg-a { fill: #3f51b5; }
+.ft-theme-deepavali .ft-pal-1 .ft-rg-b { fill: #00bcd4; }
+.ft-theme-deepavali .ft-pal-1 .ft-rg-c { fill: #e91e63; }
+.ft-theme-deepavali .ft-pal-1 .ft-rg-d { fill: #ffeb3b; }
+
+.ft-theme-deepavali .ft-pal-2 .ft-rg-a { fill: #9c27b0; }
+.ft-theme-deepavali .ft-pal-2 .ft-rg-b { fill: #ff5722; }
+.ft-theme-deepavali .ft-pal-2 .ft-rg-c { fill: #8bc34a; }
+.ft-theme-deepavali .ft-pal-2 .ft-rg-d { fill: #ffc107; }
+
+.ft-theme-deepavali .ft-pal-3 .ft-rg-a { fill: #009688; }
+.ft-theme-deepavali .ft-pal-3 .ft-rg-b { fill: #ffc107; }
+.ft-theme-deepavali .ft-pal-3 .ft-rg-c { fill: #f44336; }
+.ft-theme-deepavali .ft-pal-3 .ft-rg-d { fill: #3f51b5; }
+
+/* ---------- diyas ---------- */
+.ft-theme-deepavali .ft-diyas {
+	left: 160px;
+	width: 84px;
+	height: 38px;
+}
+
+.ft-theme-deepavali .ft-dflame {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation: ft-dv-flame 0.55s ease-in-out infinite alternate;
+}
+
+.ft-theme-deepavali .ft-diya:nth-child(2) .ft-dflame {
+	animation-delay: -0.2s;
+}
+
+.ft-theme-deepavali .ft-dglow {
+	fill: rgba(255, 193, 7, 0.28);
+	animation: ft-dv-flicker 2s ease-in-out infinite;
+}
+
+.ft-theme-deepavali .ft-flare .ft-dflame {
+	animation: ft-dv-flare 0.5s ease-in-out 4 alternate;
+}
+
+.ft-theme-deepavali .ft-flare .ft-dglow {
+	fill: rgba(255, 213, 79, 0.55);
+}
+
+@keyframes ft-dv-flame {
+	from { transform: scale(1, 1); }
+	to { transform: scale(1.08, 1.16); }
+}
+
+@keyframes ft-dv-flare {
+	from { transform: scale(1.4, 1.7); filter: drop-shadow(0 0 4px #ffd54f); }
+	to { transform: scale(1.7, 2.1); filter: drop-shadow(0 0 8px #ffab00); }
+}
+
+/* ---------- sweet box ---------- */
+.ft-theme-deepavali .ft-sweetbox {
+	right: 86px;
+	width: 84px;
+	height: 54px;
+	transform-origin: 50% 100%;
+}
+
+.ft-theme-deepavali .ft-jiggle {
+	animation: ft-dv-jiggle 0.5s ease-in-out;
+}
+
+@keyframes ft-dv-jiggle {
+	0%, 100% { transform: none; }
+	25% { transform: rotate(-4deg) translateY(-4px); }
+	60% { transform: rotate(3deg); }
+}
+
+/* ---------- fireworks ---------- */
+.ft-theme-deepavali .ft-fwbox {
+	right: 14px;
+	width: 62px;
+	height: 60px;
+	transform-origin: 50% 100%;
+}
+
+.ft-theme-deepavali .ft-rockets {
+	transition: opacity 0.3s, transform 0.3s;
+}
+
+.ft-theme-deepavali .ft-launch .ft-rockets {
+	animation: ft-dv-rockets 2.4s ease-in-out;
+}
+
+.ft-theme-deepavali .ft-launch {
+	animation: ft-dv-kick 0.3s ease-out 4;
+}
+
+@keyframes ft-dv-rockets {
+	0% { opacity: 1; transform: none; }
+	10% { opacity: 0; transform: translateY(-14px); }
+	85% { opacity: 0; transform: translateY(6px); }
+	100% { opacity: 1; transform: none; }
+}
+
+@keyframes ft-dv-kick {
+	0%, 100% { transform: none; }
+	40% { transform: scale(1.04, 0.95); }
+}
+
+.ft-theme-deepavali .ft-rocket {
+	position: absolute;
+	left: -3px;
+	top: -6px;
+	width: 6px;
+	height: 12px;
+	border-radius: 3px 3px 1px 1px;
+	background: linear-gradient(#fff59d, #ff9800);
+	box-shadow: 0 0 8px 2px rgba(255, 213, 79, 0.85);
+}
+
+.ft-theme-deepavali .ft-flash {
+	position: absolute;
+	width: 70px;
+	height: 70px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 236, 179, 0.4) 40%, transparent 70%);
+	animation: ft-dv-flash 0.7s ease-out forwards;
+}
+
+@keyframes ft-dv-flash {
+	0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+	100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+.ft-theme-deepavali .ft-spark {
+	position: absolute;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	box-shadow: 0 0 8px 2px currentColor, 0 0 2px 1px rgba(0, 0, 0, 0.12);
+	animation: ft-dv-spark 1.4s cubic-bezier(0.15, 0.7, 0.4, 1) both;
+}
+
+.ft-theme-deepavali .ft-glitter {
+	width: 4px;
+	height: 4px;
+}
+
+@keyframes ft-dv-spark {
+	0% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+	70% { opacity: 1; }
+	100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 46px)) scale(0.4); opacity: 0; }
+}
+
+/* ---------- akash kandil ---------- */
+.ft-theme-deepavali .ft-kandil {
+	width: 48px;
+	height: 76px;
+	filter: drop-shadow(0 0 10px rgba(255, 152, 0, 0.6));
+}
+
+.ft-theme-deepavali .ft-ktail {
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+	animation: ft-dv-tail 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes ft-dv-tail {
+	from { transform: skewX(-8deg); }
+	to { transform: skewX(8deg); }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 700px) {
+	.ft-theme-deepavali .ft-rangoli { left: 46px; width: 74px; height: 36px; }
+	.ft-theme-deepavali .ft-diyas { display: none; }
+	.ft-theme-deepavali .ft-sweetbox { right: 60px; width: 62px; height: 40px; }
+	.ft-theme-deepavali .ft-fwbox { right: 6px; width: 48px; height: 46px; }
+	.ft-theme-deepavali .ft-kandil { width: 36px; height: 56px; }
+}

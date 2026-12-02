@@ -1,0 +1,153 @@
+{
+ "actions": [],
+ "creation": "2026-12-02 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "active_theme",
+  "intensity",
+  "column_break_main",
+  "start_date",
+  "end_date",
+  "section_where",
+  "show_on_desk",
+  "show_on_website",
+  "allow_user_hide",
+  "enable_sounds",
+  "section_color",
+  "color_theme",
+  "column_break_color",
+  "allow_user_color_theme",
+  "color_theme_on_website"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "Turn the festival theme on for every user.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "Christmas",
+   "fieldname": "active_theme",
+   "fieldtype": "Select",
+   "label": "Active Theme",
+   "options": "Christmas\nHalloween\nAluth Avurudu\nVesak\nDeepavali\nNew Year\nRamazan",
+   "reqd": 1,
+   "description": "Aluth Avurudu is the Sinhala & Tamil New Year theme. New Year is 1 January."
+  },
+  {
+   "default": "Medium",
+   "description": "How much falling snow, leaves or flowers to show.",
+   "fieldname": "intensity",
+   "fieldtype": "Select",
+   "label": "Intensity",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Optional. Leave empty to show from today.",
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Show From"
+  },
+  {
+   "description": "Optional. The theme switches off by itself after this day.",
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "Show Until"
+  },
+  {
+   "fieldname": "section_where",
+   "fieldtype": "Section Break",
+   "label": "Where to Show"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_on_desk",
+   "fieldtype": "Check",
+   "label": "Show on Desk"
+  },
+  {
+   "default": "1",
+   "description": "Website, portals and the login page.",
+   "fieldname": "show_on_website",
+   "fieldtype": "Check",
+   "label": "Show on Website and Portals"
+  },
+  {
+   "default": "1",
+   "description": "Shows a small snowflake button so each user can hide the effects in their own browser.",
+   "fieldname": "allow_user_hide",
+   "fieldtype": "Check",
+   "label": "Let Users Hide It"
+  },
+  {
+   "default": "1",
+   "description": "Sounds play only when someone clicks a decoration (carols, rabana, Koha, firecrackers and so on). Each user can still mute them with the speaker button.",
+   "fieldname": "enable_sounds",
+   "fieldtype": "Check",
+   "label": "Play Sounds"
+  },
+  {
+   "fieldname": "section_color",
+   "fieldtype": "Section Break",
+   "label": "System Colour Theme",
+   "description": "Professional colours for the whole system: buttons, links, highlights and the sidebar. Works with or without a festival theme, in light and dark mode."
+  },
+  {
+   "default": "Frappe Default",
+   "fieldname": "color_theme",
+   "fieldtype": "Select",
+   "label": "Default Colour Theme",
+   "options": "Frappe Default\nOcean Blue\nEmerald\nRoyal Purple\nRuby\nAmber Gold\nTeal Lagoon\nCorporate Navy\nMidnight Indigo\nSunset Coral\nGraphite",
+   "description": "Used by everyone who has not picked their own theme. Frappe Default keeps the standard colours."
+  },
+  {
+   "fieldname": "column_break_color",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_user_color_theme",
+   "fieldtype": "Check",
+   "label": "Let Users Pick Their Own",
+   "description": "Adds Colour Theme to each user's menu so they can choose a different theme for themselves."
+  },
+  {
+   "default": "1",
+   "fieldname": "color_theme_on_website",
+   "fieldtype": "Check",
+   "label": "Use on Website and Portals",
+   "description": "Also colour the website, portals and the login page. The desk always uses the colour theme."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-03 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Festival Themes",
+ "name": "Festival Theme Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 0,
+   "print": 0,
+   "read": 1,
+   "role": "Administrator",
+   "share": 0,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

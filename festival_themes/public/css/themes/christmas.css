@@ -1,0 +1,273 @@
+/* Christmas theme: decorations, click reactions and keyframes. Shared pieces live in festival_themes.css. */
+
+/* ---------- thin pine garland (string sits in the top 12px, bulbs end by ~14px) ---------- */
+.ft-theme-christmas .ft-xmas-garland {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18' viewBox='0 0 80 18'%3E%3Cpath d='M0 4 Q40 12 80 4' stroke='%231b5e20' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M0 4 Q40 12 80 4' stroke='%2343a047' stroke-width='3' fill='none' stroke-dasharray='1.5 2'/%3E%3Cg fill='%23d62828'%3E%3Cpath d='M0 4 L-5 1.5 L-5 6.5 Z M0 4 L5 1.5 L5 6.5 Z M80 4 L75 1.5 L75 6.5 Z M80 4 L85 1.5 L85 6.5 Z'/%3E%3C/g%3E%3Ccircle cx='0' cy='4' r='1.6' fill='%23b71c1c'/%3E%3Ccircle cx='80' cy='4' r='1.6' fill='%23b71c1c'/%3E%3C/svg%3E");
+}
+
+.ft-theme-christmas .ft-bulb {
+	width: 4px;
+	height: 6px;
+	border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+	animation: ft-blink 1.6s ease-in-out infinite;
+}
+
+.ft-theme-christmas .ft-bulb-0 { background: #ff1744; color: #ff1744; }
+.ft-theme-christmas .ft-bulb-1 { background: #ffd600; color: #ffd600; }
+.ft-theme-christmas .ft-bulb-2 { background: #00e676; color: #00e676; }
+.ft-theme-christmas .ft-bulb-3 { background: #2979ff; color: #2979ff; }
+.ft-theme-christmas .ft-bulb-4 { background: #ff9100; color: #ff9100; }
+
+@keyframes ft-blink {
+	0%, 100% { opacity: 1; box-shadow: 0 0 5px 1px currentColor; }
+	50% { opacity: 0.35; box-shadow: none; }
+}
+
+/* ---------- ground ---------- */
+.ft-theme-christmas .ft-snow-ground {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 20px;
+	background-repeat: repeat-x;
+	background-size: 160px 20px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20' viewBox='0 0 160 20'%3E%3Cpath d='M0 10 Q20 2 45 8 T95 7 T160 10 V20 H0 Z' fill='%23ffffff'/%3E%3Cpath d='M0 10 Q20 2 45 8 T95 7 T160 10' stroke='%23d6e6f5' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+	opacity: 0.92;
+}
+
+/* ---------- decorations ---------- */
+.ft-theme-christmas .ft-snowman {
+	left: 50px;
+	width: 74px;
+	height: 104px;
+	transform-origin: 50% 100%;
+	animation: ft-bob 3.4s ease-in-out infinite;
+}
+
+.ft-theme-christmas .ft-tree {
+	right: 12px;
+	width: 84px;
+	height: 120px;
+}
+
+.ft-theme-christmas .ft-santa {
+	right: 98px;
+	width: 92px;
+	height: 100px;
+	transform-origin: 50% 100%;
+}
+
+@keyframes ft-bob {
+	0%, 100% { transform: rotate(-2deg); }
+	50% { transform: rotate(2deg); }
+}
+
+/* Snowman greeting */
+.ft-theme-christmas .ft-arm {
+	transform-box: view-box;
+	transform-origin: 68px 60px;
+}
+
+.ft-theme-christmas .ft-hat {
+	transform-box: view-box;
+	transform-origin: 36px 18px;
+	transition: transform 0.35s;
+}
+
+.ft-theme-christmas .ft-greet .ft-arm {
+	animation: ft-wave 0.45s ease-in-out 5 alternate;
+}
+
+.ft-theme-christmas .ft-greet .ft-hat {
+	transform: translateY(-6px) rotate(-18deg);
+}
+
+@keyframes ft-wave {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(-32deg); }
+}
+
+/* Tree */
+.ft-theme-christmas .ft-star {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: ft-twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes ft-twinkle {
+	0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 2px #ffd600); }
+	50% { transform: scale(1.18) rotate(8deg); filter: drop-shadow(0 0 7px #ffea00); }
+}
+
+.ft-theme-christmas .ft-light {
+	animation: ft-light 1.4s ease-in-out infinite;
+	animation-delay: calc(var(--i) * 0.17s);
+}
+
+@keyframes ft-light {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.3; }
+}
+
+.ft-theme-christmas .ft-palette-0 .ft-light:nth-child(4n + 1) { fill: #ff1744; }
+.ft-theme-christmas .ft-palette-0 .ft-light:nth-child(4n + 2) { fill: #ffd600; }
+.ft-theme-christmas .ft-palette-0 .ft-light:nth-child(4n + 3) { fill: #2979ff; }
+.ft-theme-christmas .ft-palette-0 .ft-light:nth-child(4n) { fill: #ff80ab; }
+.ft-theme-christmas .ft-palette-1 .ft-light { fill: #fff59d; }
+.ft-theme-christmas .ft-palette-2 .ft-light:nth-child(odd) { fill: #ff1744; }
+.ft-theme-christmas .ft-palette-2 .ft-light:nth-child(even) { fill: #ffffff; }
+.ft-theme-christmas .ft-palette-3 .ft-light:nth-child(3n + 1) { fill: #00e5ff; }
+.ft-theme-christmas .ft-palette-3 .ft-light:nth-child(3n + 2) { fill: #d500f9; }
+.ft-theme-christmas .ft-palette-3 .ft-light:nth-child(3n) { fill: #76ff03; }
+.ft-theme-christmas .ft-palette-3 .ft-light { animation-duration: 0.6s; }
+
+/* Carol singers */
+.ft-theme-christmas .ft-carolers {
+	left: 132px;
+	width: 112px;
+	height: 84px;
+}
+
+.ft-theme-christmas .ft-singer {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation: ft-sway 2.4s ease-in-out infinite alternate;
+	animation-delay: calc(var(--d) * -1);
+}
+
+.ft-theme-christmas .ft-mouth {
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.ft-theme-christmas .ft-singing .ft-singer {
+	animation: ft-sing-sway 0.9s ease-in-out infinite alternate;
+	animation-delay: calc(var(--d) * -1);
+}
+
+.ft-theme-christmas .ft-singing .ft-mouth {
+	animation: ft-sing-mouth 0.32s ease-in-out infinite alternate;
+	animation-delay: calc(var(--d) * -0.5);
+}
+
+.ft-theme-christmas .ft-lantern-flame,
+.ft-theme-christmas .ft-lantern-glow {
+	animation: ft-light 1.8s ease-in-out infinite;
+}
+
+@keyframes ft-sway {
+	from { transform: rotate(-1.5deg); }
+	to { transform: rotate(1.5deg); }
+}
+
+@keyframes ft-sing-sway {
+	from { transform: rotate(-4deg) translateY(0); }
+	to { transform: rotate(4deg) translateY(-2px); }
+}
+
+@keyframes ft-sing-mouth {
+	from { transform: scale(1, 1); }
+	to { transform: scale(1.2, 3); }
+}
+
+/* Santa */
+.ft-theme-christmas .ft-sack {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+}
+
+.ft-theme-christmas .ft-shake .ft-sack {
+	animation: ft-sack 0.5s ease-in-out;
+}
+
+/* Belly laugh while he says "Ho ho ho!" */
+.ft-theme-christmas .ft-santa.ft-laugh {
+	animation: ft-laugh 0.32s ease-in-out 4;
+}
+
+@keyframes ft-laugh {
+	0%, 100% { transform: none; }
+	35% { transform: translateY(-3px) scale(1.03, 0.97) rotate(-2deg); }
+	70% { transform: translateY(0) scale(0.98, 1.03) rotate(2deg); }
+}
+
+@keyframes ft-sack {
+	0%, 100% { transform: rotate(0deg) scale(1); }
+	20% { transform: rotate(-10deg) scale(1.06, 0.94); }
+	45% { transform: rotate(9deg) scale(0.96, 1.08); }
+	70% { transform: rotate(-5deg); }
+}
+
+/* Gifts: the lid pops when opened */
+.ft-theme-christmas .ft-lid {
+	transform-box: view-box;
+	transform-origin: 20px 13px;
+}
+
+.ft-theme-christmas .ft-gift.ft-open .ft-lid {
+	animation: ft-lid 0.6s ease-out forwards;
+}
+
+@keyframes ft-lid {
+	to { transform: translate(8px, -26px) rotate(40deg); opacity: 0; }
+}
+
+/* ---------- sleigh ---------- */
+.ft-theme-christmas .ft-sleigh {
+	width: 250px;
+	height: 85px;
+}
+
+.ft-theme-christmas .ft-legs {
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+	animation: ft-gallop 0.42s ease-in-out infinite alternate;
+}
+
+.ft-theme-christmas .ft-legs-front {
+	animation-delay: -0.21s;
+}
+
+@keyframes ft-gallop {
+	from { transform: rotate(-22deg); }
+	to { transform: rotate(22deg); }
+}
+
+.ft-theme-christmas .ft-deer {
+	animation: ft-deer-bob 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes ft-deer-bob {
+	from { transform: translateY(-2px); }
+	to { transform: translateY(2px); }
+}
+
+.ft-theme-christmas .ft-nose {
+	animation: ft-nose 0.9s ease-in-out infinite;
+}
+
+@keyframes ft-nose {
+	0%, 100% { filter: drop-shadow(0 0 2px #ff1744); }
+	50% { filter: drop-shadow(0 0 7px #ff5252); }
+}
+
+.ft-theme-christmas .ft-wave-arm {
+	transform-box: view-box;
+	transform-origin: 86px 38px;
+	animation: ft-santa-wave 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes ft-santa-wave {
+	from { transform: rotate(-12deg); }
+	to { transform: rotate(14deg); }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 700px) {
+	.ft-theme-christmas .ft-snowman { left: 46px; width: 50px; height: 70px; }
+	.ft-theme-christmas .ft-carolers { left: 100px; width: 80px; height: 60px; }
+	.ft-theme-christmas .ft-tree { width: 58px; height: 84px; right: 6px; }
+	.ft-theme-christmas .ft-santa { width: 64px; height: 70px; right: 64px; }
+	.ft-theme-christmas .ft-sleigh { width: 170px; height: 58px; }
+}

@@ -1,0 +1,254 @@
+/*
+ * Festival Themes: professional colour themes.
+ * Activated by data-ft-color="<slug>" on <html> (added server-side, or by the desk switcher).
+ * Each theme defines a small palette; the shared rules below map it onto Frappe's design
+ * variables and the few components that use hard-coded colours. Dark mode follows Frappe's
+ * own data-theme="dark".
+ *
+ * Palette tokens:
+ *   --ft-p      primary (buttons, active tabs, links, checkboxes)
+ *   --ft-p-h    primary hover/pressed
+ *   --ft-on-p   text on primary
+ *   --ft-tint   faint wash (hover, highlights)
+ *   --ft-tint-2 stronger wash (selected sidebar item, selections)
+ *   --ft-side   sidebar / navbar background
+ *   --ft-ring   focus ring
+ */
+
+/* ---------- palettes: light ---------- */
+html[data-ft-color="ocean"] { --ft-p: #2563eb; --ft-p-h: #1d4ed8; --ft-on-p: #fff; --ft-tint: #eff6ff; --ft-tint-2: #dbeafe; --ft-side: #f3f7fe; --ft-ring: rgba(37, 99, 235, 0.35); }
+html[data-ft-color="emerald"] { --ft-p: #059669; --ft-p-h: #047857; --ft-on-p: #fff; --ft-tint: #ecfdf5; --ft-tint-2: #d1fae5; --ft-side: #f1fbf6; --ft-ring: rgba(5, 150, 105, 0.35); }
+html[data-ft-color="royal"] { --ft-p: #7c3aed; --ft-p-h: #6d28d9; --ft-on-p: #fff; --ft-tint: #f5f3ff; --ft-tint-2: #ede9fe; --ft-side: #f7f5ff; --ft-ring: rgba(124, 58, 237, 0.35); }
+html[data-ft-color="ruby"] { --ft-p: #e11d48; --ft-p-h: #be123c; --ft-on-p: #fff; --ft-tint: #fff1f2; --ft-tint-2: #ffe4e6; --ft-side: #fff5f6; --ft-ring: rgba(225, 29, 72, 0.32); }
+html[data-ft-color="amber"] { --ft-p: #b45309; --ft-p-h: #92400e; --ft-on-p: #fff; --ft-tint: #fffbeb; --ft-tint-2: #fef3c7; --ft-side: #fffaf0; --ft-ring: rgba(217, 119, 6, 0.35); }
+html[data-ft-color="teal"] { --ft-p: #0d9488; --ft-p-h: #0f766e; --ft-on-p: #fff; --ft-tint: #f0fdfa; --ft-tint-2: #ccfbf1; --ft-side: #f1fbf9; --ft-ring: rgba(13, 148, 136, 0.35); }
+html[data-ft-color="navy"] { --ft-p: #1e3a8a; --ft-p-h: #172554; --ft-on-p: #fff; --ft-tint: #eef2fb; --ft-tint-2: #dce4f5; --ft-side: #f2f5fb; --ft-ring: rgba(30, 58, 138, 0.35); }
+html[data-ft-color="indigo"] { --ft-p: #4f46e5; --ft-p-h: #4338ca; --ft-on-p: #fff; --ft-tint: #eef2ff; --ft-tint-2: #e0e7ff; --ft-side: #f4f5ff; --ft-ring: rgba(79, 70, 229, 0.35); }
+html[data-ft-color="coral"] { --ft-p: #ea580c; --ft-p-h: #c2410c; --ft-on-p: #fff; --ft-tint: #fff7ed; --ft-tint-2: #ffedd5; --ft-side: #fff8f2; --ft-ring: rgba(234, 88, 12, 0.32); }
+html[data-ft-color="graphite"] { --ft-p: #475569; --ft-p-h: #334155; --ft-on-p: #fff; --ft-tint: #f8fafc; --ft-tint-2: #e2e8f0; --ft-side: #f4f6f8; --ft-ring: rgba(71, 85, 105, 0.35); }
+
+/* ---------- palettes: dark ---------- */
+html[data-ft-color="ocean"][data-theme="dark"] { --ft-p: #60a5fa; --ft-p-h: #93c5fd; --ft-on-p: #0b1220; --ft-tint: rgba(96, 165, 250, 0.1); --ft-tint-2: rgba(96, 165, 250, 0.2); --ft-side: #0d1626; --ft-ring: rgba(96, 165, 250, 0.4); }
+html[data-ft-color="emerald"][data-theme="dark"] { --ft-p: #34d399; --ft-p-h: #6ee7b7; --ft-on-p: #052e22; --ft-tint: rgba(52, 211, 153, 0.1); --ft-tint-2: rgba(52, 211, 153, 0.2); --ft-side: #0a1a15; --ft-ring: rgba(52, 211, 153, 0.4); }
+html[data-ft-color="royal"][data-theme="dark"] { --ft-p: #a78bfa; --ft-p-h: #c4b5fd; --ft-on-p: #1a1033; --ft-tint: rgba(167, 139, 250, 0.1); --ft-tint-2: rgba(167, 139, 250, 0.2); --ft-side: #15112a; --ft-ring: rgba(167, 139, 250, 0.4); }
+html[data-ft-color="ruby"][data-theme="dark"] { --ft-p: #fb7185; --ft-p-h: #fda4af; --ft-on-p: #2a0a12; --ft-tint: rgba(251, 113, 133, 0.1); --ft-tint-2: rgba(251, 113, 133, 0.2); --ft-side: #1f0d13; --ft-ring: rgba(251, 113, 133, 0.4); }
+html[data-ft-color="amber"][data-theme="dark"] { --ft-p: #fbbf24; --ft-p-h: #fcd34d; --ft-on-p: #2a1a04; --ft-tint: rgba(251, 191, 36, 0.1); --ft-tint-2: rgba(251, 191, 36, 0.18); --ft-side: #1d1508; --ft-ring: rgba(251, 191, 36, 0.4); }
+html[data-ft-color="teal"][data-theme="dark"] { --ft-p: #2dd4bf; --ft-p-h: #5eead4; --ft-on-p: #042f2b; --ft-tint: rgba(45, 212, 191, 0.1); --ft-tint-2: rgba(45, 212, 191, 0.2); --ft-side: #091a19; --ft-ring: rgba(45, 212, 191, 0.4); }
+html[data-ft-color="navy"][data-theme="dark"] { --ft-p: #7aa2f7; --ft-p-h: #a5c0fa; --ft-on-p: #0b1430; --ft-tint: rgba(122, 162, 247, 0.1); --ft-tint-2: rgba(122, 162, 247, 0.2); --ft-side: #0c1428; --ft-ring: rgba(122, 162, 247, 0.4); }
+html[data-ft-color="indigo"][data-theme="dark"] { --ft-p: #818cf8; --ft-p-h: #a5b4fc; --ft-on-p: #13133a; --ft-tint: rgba(129, 140, 248, 0.1); --ft-tint-2: rgba(129, 140, 248, 0.2); --ft-side: #121327; --ft-ring: rgba(129, 140, 248, 0.4); }
+html[data-ft-color="coral"][data-theme="dark"] { --ft-p: #fb923c; --ft-p-h: #fdba74; --ft-on-p: #2a1405; --ft-tint: rgba(251, 146, 60, 0.1); --ft-tint-2: rgba(251, 146, 60, 0.2); --ft-side: #1e1209; --ft-ring: rgba(251, 146, 60, 0.4); }
+html[data-ft-color="graphite"][data-theme="dark"] { --ft-p: #94a3b8; --ft-p-h: #cbd5e1; --ft-on-p: #0f172a; --ft-tint: rgba(148, 163, 184, 0.1); --ft-tint-2: rgba(148, 163, 184, 0.2); --ft-side: #111620; --ft-ring: rgba(148, 163, 184, 0.4); }
+
+/* ---------- map the palette onto Frappe's design variables ---------- */
+html[data-ft-color] {
+	--primary: var(--ft-p);
+	--primary-color: var(--ft-p);
+	--btn-primary: var(--ft-p);
+	--checkbox-color: var(--ft-p);
+	--surface-sidebar: var(--ft-side);
+	--navbar-bg: var(--ft-side);
+	--sidebar-select-color: var(--ft-tint-2);
+	--highlight-color: var(--ft-tint);
+	--subtle-accent: var(--ft-tint);
+	--highlight-shadow: 0 0 0 2px var(--ft-ring);
+	--checkbox-focus-shadow: 0 0 0 2px var(--ft-ring);
+}
+
+/* ---------- Espresso components (Frappe v16 design system) ---------- */
+
+/* Solid buttons (Save, Continue, primary actions). Red/destructive buttons keep their colour. */
+html[data-ft-color] .es-button:not([data-theme="red"]) {
+	--bt-solid-bg: var(--ft-p);
+	--bt-solid-bg-hover: var(--ft-p-h);
+	--bt-solid-bg-active: var(--ft-p-h);
+	--bt-solid-fg: var(--ft-on-p);
+	--bt-focus: 2px solid var(--ft-ring);
+}
+
+html[data-ft-color] {
+	--focus-outline-default: 2px solid var(--ft-ring);
+}
+
+/* Tabs and pill groups: the active tab and its indicator line */
+html[data-ft-color] .es-tabs__tab[data-state="active"],
+html[data-ft-color] .es-pill[data-variant="underline"][data-state="active"] {
+	color: var(--ft-p);
+}
+
+html[data-ft-color] .es-tabs__indicator,
+html[data-ft-color] .es-pill[data-variant="underline"][data-state="active"]::after {
+	background: var(--ft-p) !important;
+}
+
+html[data-ft-color] .es-pill[data-active-style="subtle"][data-state="active"],
+html[data-ft-color] .es-menu__item[data-state="checked"] {
+	background: var(--ft-tint-2);
+	color: var(--ft-p);
+}
+
+/* Progress bars and steppers */
+html[data-ft-color] .es-progress__fill,
+html[data-ft-color] .es-stepper__step[data-completed="true"] .es-stepper__marker {
+	background: var(--ft-p);
+	color: var(--ft-on-p);
+}
+
+/* ---------- components with hard-coded colours ---------- */
+
+/* Primary buttons */
+html[data-ft-color] .btn-primary,
+html[data-ft-color] .btn.btn-primary {
+	background-color: var(--ft-p) !important;
+	border-color: var(--ft-p) !important;
+	color: var(--ft-on-p) !important;
+}
+
+html[data-ft-color] .btn-primary:hover,
+html[data-ft-color] .btn-primary:active,
+html[data-ft-color] .btn-primary.active {
+	background-color: var(--ft-p-h) !important;
+	border-color: var(--ft-p-h) !important;
+	color: var(--ft-on-p) !important;
+}
+
+html[data-ft-color] .btn-primary:focus,
+html[data-ft-color] .btn-primary:focus-visible {
+	box-shadow: 0 0 0 2px var(--ft-ring) !important;
+}
+
+html[data-ft-color] .btn-primary svg,
+html[data-ft-color] .btn-primary .icon use {
+	stroke: currentColor;
+}
+
+/* Inputs: focus ring in the theme colour */
+html[data-ft-color] .form-control:focus,
+html[data-ft-color] .form-select:focus,
+html[data-ft-color] input:focus-visible,
+html[data-ft-color] textarea:focus-visible,
+html[data-ft-color] .ql-container.ql-focus {
+	border-color: var(--ft-p) !important;
+	box-shadow: 0 0 0 2px var(--ft-ring) !important;
+}
+
+/* Checkboxes, radios and switches */
+html[data-ft-color] input[type="checkbox"]:checked,
+html[data-ft-color] input[type="radio"]:checked {
+	background-color: var(--ft-p);
+	border-color: var(--ft-p);
+	accent-color: var(--ft-p);
+}
+
+html[data-ft-color] input[type="checkbox"],
+html[data-ft-color] input[type="radio"],
+html[data-ft-color] input[type="range"],
+html[data-ft-color] progress {
+	accent-color: var(--ft-p);
+}
+
+html[data-ft-color] .switch input:checked + .slider,
+html[data-ft-color] .form-switch .form-check-input:checked {
+	background-color: var(--ft-p) !important;
+	border-color: var(--ft-p) !important;
+}
+
+/* Sidebar: the selected item and its icon */
+html[data-ft-color] .standard-sidebar-item.active-sidebar,
+html[data-ft-color] .active-sidebar > .standard-sidebar-item,
+html[data-ft-color] .standard-sidebar-item.selected,
+html[data-ft-color] .sidebar-item-container.selected > .standard-sidebar-item {
+	background: var(--ft-tint-2) !important;
+	box-shadow: none !important;
+}
+
+html[data-ft-color] .active-sidebar .item-anchor,
+html[data-ft-color] .active-sidebar .sidebar-item-label,
+html[data-ft-color] .standard-sidebar-item.selected .sidebar-item-label {
+	color: var(--ft-p) !important;
+	font-weight: 600;
+}
+
+html[data-ft-color] .active-sidebar .sidebar-item-icon,
+html[data-ft-color] .active-sidebar .sidebar-item-icon svg,
+html[data-ft-color] .active-sidebar .item-anchor svg {
+	color: var(--ft-p) !important;
+	stroke: var(--ft-p);
+}
+
+/* Tabs, pills and dropdown selections */
+html[data-ft-color] .nav-link.active,
+html[data-ft-color] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+	color: var(--ft-p) !important;
+	border-bottom-color: var(--ft-p) !important;
+}
+
+html[data-ft-color] .nav-pills .nav-link.active {
+	background-color: var(--ft-p) !important;
+	color: var(--ft-on-p) !important;
+}
+
+html[data-ft-color] .dropdown-item.active,
+html[data-ft-color] .dropdown-item:active,
+html[data-ft-color] .awesomplete > ul > li[aria-selected="true"] {
+	background-color: var(--ft-tint-2) !important;
+	color: var(--ft-p) !important;
+}
+
+/* Links inside content (record links, comments, editor, web pages) */
+html[data-ft-color] .control-value a,
+html[data-ft-color] .like-disabled-input a,
+html[data-ft-color] .ql-editor a,
+html[data-ft-color] .comment-content a,
+html[data-ft-color] .timeline-content a:not(.btn),
+html[data-ft-color] .web-page-content a:not(.btn),
+html[data-ft-color] .page-content-wrapper .from-markdown a:not(.btn),
+html[data-ft-color] .list-row .level-left a.ellipsis,
+html[data-ft-color] .result a.text-muted:hover {
+	color: var(--ft-p);
+}
+
+/* Progress bars and the page loading bar */
+html[data-ft-color] .progress-bar,
+html[data-ft-color] .progress .progress-bar {
+	background-color: var(--ft-p) !important;
+}
+
+html[data-ft-color] #nprogress .bar,
+html[data-ft-color] .freeze-message-container .progress-bar {
+	background: var(--ft-p) !important;
+}
+
+/* Selected list rows and grid rows */
+html[data-ft-color] .list-row-container.selected,
+html[data-ft-color] .list-row-container:has(.list-row-checkbox:checked),
+html[data-ft-color] .grid-row.grid-row-selected {
+	background-color: var(--ft-tint) !important;
+}
+
+/* Text selection */
+html[data-ft-color] ::selection {
+	background: var(--ft-tint-2);
+}
+
+/* A thin accent line under the page header ties the theme together */
+html[data-ft-color] .page-head {
+	box-shadow: inset 0 -2px 0 var(--ft-tint-2);
+}
+
+/* ---------- website, portals and login ---------- */
+html[data-ft-color] .navbar .nav-link.active,
+html[data-ft-color] .web-footer a:hover,
+html[data-ft-color] .page-breadcrumbs a:hover {
+	color: var(--ft-p) !important;
+}
+
+html[data-ft-color] .btn-primary-light {
+	background-color: var(--ft-tint-2) !important;
+	color: var(--ft-p) !important;
+}
+
+html[data-ft-color] .login-content .btn-primary,
+html[data-ft-color] .page-card .btn-primary {
+	background-color: var(--ft-p) !important;
+	border-color: var(--ft-p) !important;
+}

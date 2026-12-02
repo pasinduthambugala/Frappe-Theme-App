@@ -1,0 +1,258 @@
+/* Vesak theme. Shared pieces live in festival_themes.css. */
+
+.ft-theme-vesak .ft-bubble {
+	background: #fffaf0;
+	color: #6d4c41;
+	border: 1px solid #ffd54f;
+}
+
+.ft-theme-vesak .ft-bubble::after {
+	border-top-color: #fffaf0;
+}
+
+/* ---------- thin string of tiny lanterns and lights ---------- */
+.ft-theme-vesak .ft-vs-garland {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18' viewBox='0 0 80 18'%3E%3Cpath d='M0 4 Q40 12 80 4' stroke='%23795548' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+}
+
+.ft-theme-vesak .ft-vs-kudu {
+	width: 5.4px;
+	height: 7px;
+	transform-origin: 50% 0;
+	filter: drop-shadow(0 0 2px #ffb300);
+	animation: ft-vs-swing 2.4s ease-in-out infinite alternate;
+}
+
+.ft-theme-vesak .ft-vs-light {
+	width: 5px;
+	height: 5px;
+	margin-top: -1px;
+	filter: drop-shadow(0 0 3px #ffd54f);
+	animation: ft-vs-twinkle 1.8s ease-in-out infinite;
+}
+
+@keyframes ft-vs-swing {
+	from { transform: rotate(-12deg); }
+	to { transform: rotate(12deg); }
+}
+
+@keyframes ft-vs-twinkle {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+
+/* ---------- warm glow along the bottom ---------- */
+.ft-theme-vesak .ft-vs-water {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 28px;
+	background: linear-gradient(to top, rgba(255, 213, 79, 0.22), rgba(255, 213, 79, 0));
+}
+
+/* ---------- lotus pond ---------- */
+.ft-theme-vesak .ft-pond {
+	left: 48px;
+	width: 104px;
+	height: 62px;
+}
+
+.ft-theme-vesak .ft-petal {
+	fill: #f8bbd0;
+	stroke: #ec407a;
+	stroke-width: 0.7;
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	transform: rotate(calc(var(--r) * 0.35));
+	transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+	transition-delay: calc(var(--i) * 40ms);
+}
+
+.ft-theme-vesak .ft-petal:nth-of-type(n + 5) {
+	fill: #fce4ec;
+}
+
+.ft-theme-vesak .ft-seed {
+	fill: #ffca28;
+	opacity: 0;
+	transition: opacity 0.6s 0.3s;
+}
+
+.ft-theme-vesak .ft-lotus {
+	animation: ft-vs-float 4s ease-in-out infinite alternate;
+}
+
+.ft-theme-vesak .ft-bloom .ft-petal {
+	transform: rotate(var(--r));
+}
+
+.ft-theme-vesak .ft-bloom .ft-seed {
+	opacity: 1;
+}
+
+.ft-theme-vesak .ft-bloom .ft-lotus {
+	filter: drop-shadow(0 0 6px rgba(255, 213, 79, 0.9));
+}
+
+@keyframes ft-vs-float {
+	from { translate: 0 0; }
+	to { translate: 0 -1.5px; }
+}
+
+/* ---------- pahan lamps ---------- */
+.ft-theme-vesak .ft-lamps {
+	left: 160px;
+	width: 96px;
+	height: 38px;
+}
+
+.ft-theme-vesak .ft-pflame {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	transform: scale(0);
+	transition: transform 0.35s ease-out;
+}
+
+.ft-theme-vesak .ft-pglow {
+	fill: rgba(255, 193, 7, 0.32);
+	opacity: 0;
+	transition: opacity 0.4s;
+}
+
+.ft-theme-vesak .ft-plamp.ft-on .ft-pflame {
+	transform: scale(1);
+	animation: ft-vs-flame 0.6s ease-in-out infinite alternate;
+}
+
+.ft-theme-vesak .ft-plamp.ft-on .ft-pglow {
+	opacity: 1;
+}
+
+@keyframes ft-vs-flame {
+	from { transform: scale(1, 1); }
+	to { transform: scale(1.08, 1.18); }
+}
+
+/* ---------- Vesak kuduwa ---------- */
+.ft-theme-vesak .ft-kuduwa {
+	right: 14px;
+	bottom: 6px;
+	width: 82px;
+	height: 146px;
+	transform-origin: 50% 0;
+	animation: ft-vs-sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes ft-vs-sway {
+	from { transform: rotate(-2deg); }
+	to { transform: rotate(2deg); }
+}
+
+.ft-theme-vesak .ft-kglow {
+	fill: rgba(255, 241, 118, 0.7);
+	animation: ft-vs-twinkle 2.6s ease-in-out infinite;
+}
+
+.ft-theme-vesak .ft-tail {
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+	animation: ft-vs-tail 2.2s ease-in-out infinite alternate;
+	animation-delay: calc(var(--i) * -0.3s);
+}
+
+.ft-theme-vesak .ft-flutter .ft-tail {
+	animation-duration: 0.35s;
+}
+
+.ft-theme-vesak .ft-flutter {
+	animation: ft-vs-shake 0.5s ease-in-out 2;
+}
+
+@keyframes ft-vs-tail {
+	from { transform: rotate(-6deg); }
+	to { transform: rotate(6deg); }
+}
+
+@keyframes ft-vs-shake {
+	0%, 100% { transform: rotate(0); }
+	30% { transform: rotate(-6deg); }
+	70% { transform: rotate(5deg); }
+}
+
+/* Colour sets the kuduwa cycles through. */
+.ft-theme-vesak .ft-pal-0 .ft-pa { fill: #ffca28; }
+.ft-theme-vesak .ft-pal-0 .ft-pb { fill: #ef5350; }
+.ft-theme-vesak .ft-pal-0 .ft-pc { fill: #fff8e1; }
+.ft-theme-vesak .ft-pal-0 .ft-pd { fill: #ffb74d; }
+.ft-theme-vesak .ft-pal-0 .ft-tail-0 { stroke: #ef5350; }
+.ft-theme-vesak .ft-pal-0 .ft-tail-1 { stroke: #ffca28; }
+.ft-theme-vesak .ft-pal-0 .ft-tail-2 { stroke: #42a5f5; }
+
+.ft-theme-vesak .ft-pal-1 .ft-pa { fill: #42a5f5; }
+.ft-theme-vesak .ft-pal-1 .ft-pb { fill: #ffee58; }
+.ft-theme-vesak .ft-pal-1 .ft-pc { fill: #e3f2fd; }
+.ft-theme-vesak .ft-pal-1 .ft-pd { fill: #90caf9; }
+.ft-theme-vesak .ft-pal-1 .ft-tail-0 { stroke: #42a5f5; }
+.ft-theme-vesak .ft-pal-1 .ft-tail-1 { stroke: #ffee58; }
+.ft-theme-vesak .ft-pal-1 .ft-tail-2 { stroke: #ffffff; }
+
+.ft-theme-vesak .ft-pal-2 .ft-pa { fill: #ab47bc; }
+.ft-theme-vesak .ft-pal-2 .ft-pb { fill: #ec407a; }
+.ft-theme-vesak .ft-pal-2 .ft-pc { fill: #fce4ec; }
+.ft-theme-vesak .ft-pal-2 .ft-pd { fill: #f48fb1; }
+.ft-theme-vesak .ft-pal-2 .ft-tail-0 { stroke: #ab47bc; }
+.ft-theme-vesak .ft-pal-2 .ft-tail-1 { stroke: #ec407a; }
+.ft-theme-vesak .ft-pal-2 .ft-tail-2 { stroke: #ffca28; }
+
+.ft-theme-vesak .ft-pal-3 .ft-pa { fill: #66bb6a; }
+.ft-theme-vesak .ft-pal-3 .ft-pb { fill: #ff7043; }
+.ft-theme-vesak .ft-pal-3 .ft-pc { fill: #f1f8e9; }
+.ft-theme-vesak .ft-pal-3 .ft-pd { fill: #ffd54f; }
+.ft-theme-vesak .ft-pal-3 .ft-tail-0 { stroke: #66bb6a; }
+.ft-theme-vesak .ft-pal-3 .ft-tail-1 { stroke: #ff7043; }
+.ft-theme-vesak .ft-pal-3 .ft-tail-2 { stroke: #ffd54f; }
+
+/* Burst items: the little kuduwa uses the default colour set. */
+.ft-theme-vesak .ft-mini-kudu .ft-pa { fill: #ffca28; }
+.ft-theme-vesak .ft-mini-kudu .ft-pb { fill: #ef5350; }
+.ft-theme-vesak .ft-mini-kudu .ft-pc { fill: #fff8e1; }
+.ft-theme-vesak .ft-mini-kudu .ft-pd { fill: #ffb74d; }
+.ft-theme-vesak .ft-mini-kudu .ft-kglow { fill: rgba(255, 241, 118, 0.7); }
+
+/* ---------- flyers ---------- */
+.ft-theme-vesak .ft-sky {
+	width: 46px;
+	height: 60px;
+	filter: drop-shadow(0 0 10px rgba(255, 183, 77, 0.7));
+}
+
+.ft-theme-vesak .ft-sky-flame {
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	animation: ft-vs-flame 0.4s ease-in-out infinite alternate;
+}
+
+/* White doves need a soft outline to read on white pages. */
+.ft-theme-vesak .ft-dove {
+	filter: drop-shadow(0 0 1px rgba(80, 90, 110, 0.55)) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
+}
+
+.ft-theme-vesak .ft-dove-wings {
+	transform-box: fill-box;
+	transform-origin: 50% 90%;
+	animation: ft-vs-flap 0.22s ease-in-out infinite alternate;
+}
+
+@keyframes ft-vs-flap {
+	from { transform: scaleY(1); }
+	to { transform: scaleY(-0.6); }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 700px) {
+	.ft-theme-vesak .ft-pond { left: 46px; width: 74px; height: 44px; }
+	.ft-theme-vesak .ft-lamps { display: none; }
+	.ft-theme-vesak .ft-kuduwa { right: 8px; width: 52px; height: 94px; }
+	.ft-theme-vesak .ft-sky { width: 34px; height: 44px; }
+}

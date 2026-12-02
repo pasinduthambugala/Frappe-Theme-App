@@ -1,0 +1,178 @@
+/* Ramazan theme. Shared pieces live in festival_themes.css. */
+
+.ft-theme-ramazan .ft-bubble {
+	background: #16304a;
+	color: #ffe082;
+	border: 1px solid #c9a227;
+	box-shadow: 0 3px 12px rgba(22, 48, 74, 0.4);
+}
+
+.ft-theme-ramazan .ft-bubble::after {
+	border-top-color: #16304a;
+}
+
+/* ---------- thin gold string with tiny fanous lanterns, moons and stars ---------- */
+.ft-theme-ramazan .ft-rz-garland {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='18' viewBox='0 0 80 18'%3E%3Cpath d='M0 4 Q40 12 80 4' stroke='%23c9a227' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+}
+
+.ft-theme-ramazan .ft-rz-mini-fanous {
+	width: 5px;
+	height: 7.5px;
+	transform-origin: 50% 0;
+	filter: drop-shadow(0 0 2px #ffd54f);
+	animation: ft-rz-swing 2.4s ease-in-out infinite alternate;
+}
+
+.ft-theme-ramazan .ft-rz-mini-star,
+.ft-theme-ramazan .ft-rz-mini-moon {
+	width: 8px;
+	height: 8px;
+	filter: drop-shadow(0 0 2px #ffd54f);
+	animation: ft-rz-twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes ft-rz-swing {
+	from { transform: rotate(-10deg); }
+	to { transform: rotate(10deg); }
+}
+
+@keyframes ft-rz-twinkle {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.45; }
+}
+
+/* ---------- geometric border along the bottom ---------- */
+.ft-theme-ramazan .ft-rz-ground {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 10px;
+	opacity: 0.9;
+	background-repeat: repeat-x;
+	background-size: 20px 10px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10' viewBox='0 0 20 10'%3E%3Crect width='20' height='10' fill='%2316304a'/%3E%3Cpath d='M0 1 H20 M0 9 H20' stroke='%23c9a227' stroke-width='.8'/%3E%3Crect x='7' y='2' width='6' height='6' fill='none' stroke='%23c9a227' stroke-width='.8'/%3E%3Crect x='7' y='2' width='6' height='6' fill='none' stroke='%23ffe082' stroke-width='.8' transform='rotate(45 10 5)'/%3E%3C/svg%3E");
+}
+
+/* ---------- mosque and crescent ---------- */
+.ft-theme-ramazan .ft-rz-mosque {
+	left: 48px;
+	width: 122px;
+	height: 94px;
+}
+
+.ft-theme-ramazan .ft-rz-window {
+	fill: #ffcf6e;
+	animation: ft-rz-window 4s ease-in-out infinite;
+}
+
+.ft-theme-ramazan .ft-rz-window:nth-of-type(2n) {
+	animation-delay: -1.7s;
+}
+
+@keyframes ft-rz-window {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.7; }
+}
+
+.ft-theme-ramazan .ft-rz-moon {
+	filter: drop-shadow(0 0 4px rgba(255, 213, 79, 0.8));
+	transition: filter 0.4s;
+}
+
+.ft-theme-ramazan .ft-rz-star {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: ft-rz-star 2.6s ease-in-out infinite;
+}
+
+@keyframes ft-rz-star {
+	0%, 100% { transform: scale(1); opacity: 1; }
+	50% { transform: scale(0.75); opacity: 0.7; }
+}
+
+.ft-theme-ramazan .ft-rz-mosque.ft-glow .ft-rz-moon {
+	filter: drop-shadow(0 0 10px #ffe082) drop-shadow(0 0 18px rgba(255, 213, 79, 0.7));
+}
+
+.ft-theme-ramazan .ft-rz-mosque.ft-glow .ft-rz-window {
+	fill: #fff3c4;
+	filter: drop-shadow(0 0 3px #ffcf6e);
+}
+
+/* ---------- fanous ---------- */
+.ft-theme-ramazan .ft-rz-fanous {
+	left: 178px;
+	width: 46px;
+	height: 92px;
+	transform-origin: 50% 0;
+	animation: ft-rz-sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes ft-rz-sway {
+	from { transform: rotate(-2deg); }
+	to { transform: rotate(2deg); }
+}
+
+.ft-theme-ramazan .ft-rz-flame,
+.ft-theme-ramazan .ft-rz-halo {
+	animation: ft-rz-flicker 2.2s ease-in-out infinite;
+}
+
+@keyframes ft-rz-flicker {
+	0%, 100% { opacity: 1; }
+	40% { opacity: 0.75; }
+	60% { opacity: 0.95; }
+}
+
+.ft-theme-ramazan .ft-rz-fanous.ft-glow .ft-rz-halo {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: scale(1.5);
+	animation: none;
+	fill: rgba(255, 213, 79, 0.4);
+	transition: transform 0.4s;
+}
+
+.ft-theme-ramazan .ft-rz-fanous.ft-glow .ft-rz-flame {
+	filter: drop-shadow(0 0 6px #ffe082);
+}
+
+.ft-theme-ramazan .ft-rz-lantern-item,
+.ft-theme-ramazan .ft-rz-flock {
+	filter: drop-shadow(0 0 6px rgba(255, 213, 79, 0.75));
+}
+
+/* ---------- treats plate ---------- */
+.ft-theme-ramazan .ft-rz-plate {
+	right: 12px;
+	width: 112px;
+	height: 68px;
+	transform-origin: 50% 100%;
+}
+
+.ft-theme-ramazan .ft-jiggle {
+	animation: ft-rz-jiggle 0.5s ease-in-out;
+}
+
+@keyframes ft-rz-jiggle {
+	0%, 100% { transform: none; }
+	25% { transform: rotate(-3deg) translateY(-4px); }
+	60% { transform: rotate(2deg); }
+}
+
+/* ---------- shooting star ---------- */
+.ft-theme-ramazan .ft-rz-shooting {
+	width: 150px;
+	height: 30px;
+	filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.9));
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 700px) {
+	.ft-theme-ramazan .ft-rz-mosque { left: 46px; width: 84px; height: 64px; }
+	.ft-theme-ramazan .ft-rz-fanous { left: 136px; width: 32px; height: 64px; }
+	.ft-theme-ramazan .ft-rz-plate { right: 6px; width: 84px; height: 52px; }
+	.ft-theme-ramazan .ft-rz-shooting { width: 110px; height: 22px; }
+}
