@@ -10,6 +10,8 @@
   "column_break_main",
   "start_date",
   "end_date",
+  "section_festival_gallery",
+  "festival_gallery",
   "section_where",
   "show_on_desk",
   "show_on_website",
@@ -19,7 +21,9 @@
   "color_theme",
   "column_break_color",
   "allow_user_color_theme",
-  "color_theme_on_website"
+  "color_theme_on_website",
+  "section_color_gallery",
+  "color_gallery"
  ],
  "fields": [
   {
@@ -36,7 +40,7 @@
    "label": "Active Theme",
    "options": "Christmas\nHalloween\nAluth Avurudu\nVesak\nDeepavali\nNew Year\nRamazan",
    "reqd": 1,
-   "description": "Aluth Avurudu is the Sinhala & Tamil New Year theme. New Year is 1 January."
+   "description": "Pick a festival in the gallery below to preview it on this page before you save."
   },
   {
    "default": "Medium",
@@ -61,6 +65,16 @@
    "fieldname": "end_date",
    "fieldtype": "Date",
    "label": "Show Until"
+  },
+  {
+   "fieldname": "section_festival_gallery",
+   "fieldtype": "Section Break",
+   "label": "Festival Gallery"
+  },
+  {
+   "fieldname": "festival_gallery",
+   "fieldtype": "HTML",
+   "label": "Festival Gallery"
   },
   {
    "fieldname": "section_where",
@@ -106,7 +120,7 @@
    "fieldtype": "Select",
    "label": "Default Colour Theme",
    "options": "Frappe Default\nOcean Blue\nEmerald\nRoyal Purple\nRuby\nAmber Gold\nTeal Lagoon\nCorporate Navy\nMidnight Indigo\nSunset Coral\nGraphite",
-   "description": "Used by everyone who has not picked their own theme. Frappe Default keeps the standard colours."
+   "description": "Used by everyone who has not picked their own theme. Click a card below to preview it before you save."
   },
   {
    "fieldname": "column_break_color",
@@ -125,12 +139,21 @@
    "fieldtype": "Check",
    "label": "Use on Website and Portals",
    "description": "Also colour the website, portals and the login page. The desk always uses the colour theme."
+  },
+  {
+   "fieldname": "section_color_gallery",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "color_gallery",
+   "fieldtype": "HTML",
+   "label": "Colour Gallery"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-03 12:00:00.000000",
+ "modified": "2026-12-02 13:20:09.214968",
  "modified_by": "Administrator",
  "module": "Festival Themes",
  "name": "Festival Theme Settings",

@@ -1,0 +1,62 @@
+[
+ {
+  "label": "Ocean Blue",
+  "slug": "ocean",
+  "light": "#2563eb",
+  "dark": "#60a5fa"
+ },
+ {
+  "label": "Emerald",
+  "slug": "emerald",
+  "light": "#059669",
+  "dark": "#34d399"
+ },
+ {
+  "label": "Royal Purple",
+  "slug": "royal",
+  "light": "#7c3aed",
+  "dark": "#a78bfa"
+ },
+ {
+  "label": "Ruby",
+  "slug": "ruby",
+  "light": "#e11d48",
+  "dark": "#fb7185"
+ },
+ {
+  "label": "Amber Gold",
+  "slug": "amber",
+  "light": "#b45309",
+  "dark": "#fbbf24"
+ },
+ {
+  "label": "Teal Lagoon",
+  "slug": "teal",
+  "light": "#0d9488",
+  "dark": "#2dd4bf"
+ },
+ {
+  "label": "Corporate Navy",
+  "slug": "navy",
+  "light": "#1e3a8a",
+  "dark": "#7aa2f7"
+ },
+ {
+  "label": "Midnight Indigo",
+  "slug": "indigo",
+  "light": "#4f46e5",
+  "dark": "#818cf8"
+ },
+ {
+  "label": "Sunset Coral",
+  "slug": "coral",
+  "light": "#ea580c",
+  "dark": "#fb923c"
+ },
+ {
+  "label": "Graphite",
+  "slug": "graphite",
+  "light": "#475569",
+  "dark": "#94a3b8"
+ }
+]

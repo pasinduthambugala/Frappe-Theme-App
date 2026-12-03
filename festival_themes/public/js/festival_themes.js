@@ -50,7 +50,9 @@
 		hidden: cfg.allowUserHide ? readHidden() : false,
 		theme: null,
 		running: false,
+		themes: {},
 		register: function (name, theme) {
+			FT.themes[name] = theme;
 			if (name !== cfg.theme || FT.theme) return;
 			FT.theme = theme;
 			if (!FT.hidden) FT.start();
@@ -152,6 +154,7 @@
 
 	installKit(FT);
 	installAudio(FT);
+	installPreview(FT);
 
 	if (cfg.allowUserHide) addToggle();
 	addSoundToggle();
@@ -1048,6 +1051,71 @@
 					FT.scene = null;
 				},
 			});
+		};
+	}
+
+	/*
+	 * Live preview for the settings page: FestivalThemes.preview("vesak", { intensity, sounds })
+	 * swaps the running theme on this page only; FestivalThemes.endPreview() puts back what the
+	 * page had. Nothing is saved.
+	 */
+	function installPreview(FT) {
+		var original = {
+			theme: cfg.preview ? null : cfg.theme,
+			intensity: cfg.intensity,
+			sounds: cfg.sounds,
+			hidden: FT.hidden,
+		};
+		var loaded = {};
+		loaded[cfg.theme] = true;
+
+		function setRootClass() {
+			root.className =
+				"ft-root ft-theme-" + cfg.theme + " ft-intensity-" + String(cfg.intensity || "Medium").toLowerCase();
+		}
+
+		function loadTheme(name) {
+			if (loaded[name]) return;
+			loaded[name] = true;
+			var link = document.createElement("link");
+			link.rel = "stylesheet";
+			link.href = FT.asset("css/themes/" + name + ".css");
+			document.head.appendChild(link);
+			var s = document.createElement("script");
+			s.src = FT.asset("js/themes/" + name + ".js");
+			document.body.appendChild(s);
+		}
+
+		function switchTo(name, intensity, sounds) {
+			FT.stop();
+			cfg.theme = name;
+			cfg.intensity = intensity || "Medium";
+			cfg.sounds = !!sounds;
+			FT.hidden = false;
+			setRootClass();
+			FT.theme = FT.themes[name] || null;
+			if (FT.theme) FT.start();
+			else loadTheme(name);
+		}
+
+		FT.previewing = null;
+		FT.preview = function (name, opts) {
+			if (!name) return;
+			opts = opts || {};
+			FT.previewing = name;
+			switchTo(name, opts.intensity, opts.sounds === undefined ? true : opts.sounds);
+		};
+		FT.endPreview = function () {
+			if (!FT.previewing) return;
+			FT.previewing = null;
+			if (original.theme && !original.hidden) {
+				switchTo(original.theme, original.intensity, original.sounds);
+			} else {
+				FT.stop();
+				if (original.theme) cfg.theme = original.theme;
+				FT.hidden = original.hidden;
+				root.classList.add("ft-hidden");
+			}
 		};
 	}
 })();

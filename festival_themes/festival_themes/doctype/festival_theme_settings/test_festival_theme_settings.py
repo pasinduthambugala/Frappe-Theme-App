@@ -74,3 +74,35 @@ class IntegrationTestFestivalThemeSettings(IntegrationTestCase):
 		self.assertFalse(is_within_window(None, add_days(today, -1)))
 		self.assertTrue(is_within_window("2026-12-01", "2026-12-31", today="2026-12-25"))
 		self.assertFalse(is_within_window("2026-12-01", "2026-12-31", today="2027-01-01"))
+
+	def test_galleries_are_on_the_form(self):
+		meta = frappe.get_meta("Festival Theme Settings")
+		for fieldname in ("festival_gallery", "color_gallery"):
+			self.assertEqual(meta.get_field(fieldname).fieldtype, "HTML", fieldname)
+
+	def test_every_festival_has_a_gallery_card(self):
+		"""Each Active Theme option needs a card (icon, season, colours) in the form script."""
+		import os
+
+		with open(os.path.join(os.path.dirname(__file__), "festival_theme_settings.js")) as f:
+			script = f.read()
+		block = script[script.index("const FT_FESTIVALS") : script.index("};", script.index("const FT_FESTIVALS"))]
+		options = frappe.get_meta("Festival Theme Settings").get_field("active_theme").options.split("\n")
+		for option in options:
+			key = f'"{option}":' if " " in option else f"{option}:"
+			self.assertIn(key, block, option)
+
+	def test_every_theme_has_preview_images(self):
+		"""The galleries show a screenshot for each festival and each colour theme (light and dark)."""
+		import os
+
+		from festival_themes import color_themes
+		from festival_themes.injector import theme_slug
+
+		previews = os.path.join(os.path.dirname(color_themes.__file__), "public", "images", "previews")
+		options = frappe.get_meta("Festival Theme Settings").get_field("active_theme").options.split("\n")
+		for option in options:
+			self.assertTrue(os.path.isfile(os.path.join(previews, "festival", f"{theme_slug(option)}.webp")), option)
+		for slug in ["default"] + [t[1] for t in color_themes.THEMES]:
+			for mode in ("light", "dark"):
+				self.assertTrue(os.path.isfile(os.path.join(previews, "colour", f"{slug}-{mode}.webp")), f"{slug}-{mode}")

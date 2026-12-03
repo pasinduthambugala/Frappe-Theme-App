@@ -10,6 +10,9 @@ The theme is applied by adding `data-ft-color="<slug>"` to the page's <html> tag
 public/css/color_themes.css in <head>, so the colours are right from the first paint.
 """
 
+import json
+import os
+
 import frappe
 from frappe import _
 
@@ -25,20 +28,19 @@ STANDARD = "Frappe Default"
 MARKER = "data-ft-color"
 CSS_PATH = "/assets/festival_themes/css/color_themes.css"
 
-# label, slug, light primary, dark primary. Keep in sync with color_themes.css and the
-# "color_theme" Select options in festival_theme_settings.json (a test checks all three).
-THEMES = [
-	("Ocean Blue", "ocean", "#2563eb", "#60a5fa"),
-	("Emerald", "emerald", "#059669", "#34d399"),
-	("Royal Purple", "royal", "#7c3aed", "#a78bfa"),
-	("Ruby", "ruby", "#e11d48", "#fb7185"),
-	("Amber Gold", "amber", "#b45309", "#fbbf24"),
-	("Teal Lagoon", "teal", "#0d9488", "#2dd4bf"),
-	("Corporate Navy", "navy", "#1e3a8a", "#7aa2f7"),
-	("Midnight Indigo", "indigo", "#4f46e5", "#818cf8"),
-	("Sunset Coral", "coral", "#ea580c", "#fb923c"),
-	("Graphite", "graphite", "#475569", "#94a3b8"),
-]
+# The registry lives in public/color_themes.json so the settings form can read it without a
+# server restart. Keep it in sync with color_themes.css and the "color_theme" Select options in
+# festival_theme_settings.json (a test checks all three).
+THEMES_FILE = os.path.join(os.path.dirname(__file__), "public", "color_themes.json")
+
+
+def load_themes() -> list[tuple[str, str, str, str]]:
+	"""(label, slug, light primary, dark primary) for every colour theme."""
+	with open(THEMES_FILE) as f:
+		return [(t["label"], t["slug"], t["light"], t["dark"]) for t in json.load(f)]
+
+
+THEMES = load_themes()
 
 SLUG_BY_LABEL = {label: slug for label, slug, _light, _dark in THEMES}
 
