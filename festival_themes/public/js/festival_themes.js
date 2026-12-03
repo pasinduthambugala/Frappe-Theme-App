@@ -154,6 +154,7 @@
 
 	installKit(FT);
 	installAudio(FT);
+	installClips(FT);
 	installPreview(FT);
 
 	if (cfg.allowUserHide) addToggle();
@@ -1116,6 +1117,74 @@
 				FT.hidden = original.hidden;
 				root.classList.add("ft-hidden");
 			}
+		};
+	}
+
+	/*
+	 * Recorded sound clips (MP3 files in public/): FestivalThemes.audio.clip("Music/x.mp3", { volume,
+	 * maxSeconds }) plays one
+	 * and returns a promise that resolves true when it starts, or false when sound is off, muted or
+	 * the file cannot play. stopAll() and mute also stop clips.
+	 */
+	function installClips(FT) {
+		var A = FT.audio;
+		if (!A) return;
+		var playing = [];
+
+		A.clip = function (path, opts) {
+			opts = opts || {};
+			if (!A.enabled() || typeof Audio === "undefined") return Promise.resolve(false);
+			try {
+				var el = new Audio(FT.asset(path));
+				el.volume = opts.volume === undefined ? 0.9 : opts.volume;
+				playing.push(el);
+				el.addEventListener("ended", function () {
+					playing.splice(playing.indexOf(el), 1);
+				});
+				if (opts.maxSeconds) limitClip(el, opts.maxSeconds);
+				var started = el.play();
+				if (!started || !started.then) return Promise.resolve(true);
+				return started.then(
+					function () {
+						return true;
+					},
+					function () {
+						return false;
+					}
+				);
+			} catch (e) {
+				return Promise.resolve(false);
+			}
+		};
+
+		/* Long recordings stop after maxSeconds with a short fade, so a click never plays for long. */
+		function limitClip(el, maxSeconds) {
+			var fadeMs = 600;
+			setTimeout(function () {
+				var start = el.volume;
+				var steps = 12;
+				var i = 0;
+				var timer = setInterval(function () {
+					i++;
+					el.volume = Math.max(0, start * (1 - i / steps));
+					if (i >= steps) {
+						clearInterval(timer);
+						el.pause();
+					}
+				}, fadeMs / steps);
+			}, Math.max(0, maxSeconds * 1000 - fadeMs));
+		}
+
+		var stopAll = A.stopAll;
+		A.stopAll = function () {
+			playing.splice(0).forEach(function (el) {
+				try {
+					el.pause();
+				} catch (e) {
+					/* ignore */
+				}
+			});
+			return stopAll.apply(A, arguments);
 		};
 	}
 })();

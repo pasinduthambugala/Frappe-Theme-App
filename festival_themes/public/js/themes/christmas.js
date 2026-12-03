@@ -448,6 +448,9 @@
 		c.fillRect(0, 0, s, s);
 	}
 
+	/* Recorded Santa voice: "Ho Ho Ho Merry Christmas" by voicebosch (Pixabay Content License). */
+	var SANTA_CLIP = "Music/santa-sound.mp3";
+
 	FT.defineTheme("christmas", {
 		particles: {
 			counts: { low: 45, medium: 95, high: 170 },
@@ -539,7 +542,7 @@
 					if (sleigh._ftFlying) return;
 					this.replay(n, "ft-shake", 600);
 					this.replay(n, "ft-laugh", 1300);
-					this.say(n, "Ho ho ho! Merry Christmas!", 2600);
+					this.say(n, "Ho ho ho! Merry Christmas!", 4300);
 					santaSpeaks(this);
 					var sack = n.querySelector(".ft-sack");
 					this.sparkleBurst(sack, 14, "#ffd600");
@@ -563,8 +566,16 @@
 				},
 			});
 
-			/* Santa's voice: the browser's speech in a deep, slow voice, or the synthesised laugh. */
+			/* Santa's voice: the recorded "Ho ho ho, Merry Christmas" clip; if it cannot play, the
+			   browser's speech in a deep, slow voice, or the synthesised laugh. */
 			function santaSpeaks(scene) {
+				if (!FT.audio || !FT.audio.clip) return santaSpeaksSynth(scene);
+				FT.audio.clip(SANTA_CLIP).then(function (played) {
+					if (!played && FT.audio.enabled()) santaSpeaksSynth(scene);
+				});
+			}
+
+			function santaSpeaksSynth(scene) {
 				var spoke = FT.audio && FT.audio.speak("Ho ho ho! Merry Christmas!", { pitch: 0.3, rate: 0.8 });
 				if (!spoke) scene.sound(SFX.hoho);
 			}

@@ -5,7 +5,7 @@
  * a kavili tray and a clay lamp (pahana).
  *   Milk pot   -> milk boils over (bubbling sound), greetings in Sinhala and Tamil
  *   Rathinna   -> the firecracker string pops from the bottom up, with crackling sound and smoke
- *   Rabana     -> a festive rabana rhythm with ripples and music notes
+ *   Rabana     -> a raban pada (two players, speeding up to a roll) with ripples and music notes
  *   Kavili     -> traditional sweets burst out; open one and the Koha flies across the sky
  *   Koha       -> sings "Ku-oo!" and flies around
  *   Pahana     -> the flame glows brighter
@@ -180,23 +180,92 @@
 			}
 		},
 		/* Rabana: deep "dhoom" strokes and sharp "tha" slaps in a festive rhythm that speeds up. */
+		/*
+		 * Raban pada: two rabana players, as at an Avurudu game. The lead plays the big rabana
+		 * (open "dhom" bass, rim "tha", light "ki"); the second player answers with fast fills on a
+		 * smaller, higher rabana. The pada goes slow, then the main pattern, then speeds up into a
+		 * roll and one big hit together. Returns the end time.
+		 */
 		rabana: function (A, t) {
-			var bar = ["D", "T", "T", "D", "T", "D", "D", "T"];
-			var step = 0.17;
-			for (var b = 0; b < 4; b++) {
-				if (b === 3) step = 0.11;
-				for (var i = 0; i < bar.length; i++) {
-					if (bar[i] === "D") {
-						A.tone(150, t, 0.42, { to: 62, glide: 0.3, gain: 0.75, attack: 0.003 });
-						A.noise(t, 0.06, { filter: "lowpass", freq: 500, gain: 0.35 });
-					} else {
-						A.noise(t, 0.09, { filter: "bandpass", freq: 1900, q: 1.4, gain: 0.45 });
-						A.tone(330, t, 0.08, { gain: 0.18 });
-					}
-					t += step;
+			var c = A.ctx;
+			function bus(pan) {
+				var g = c.createGain();
+				g.connect(A.master);
+				if (!c.createStereoPanner) return g;
+				var p = c.createStereoPanner();
+				p.pan.value = pan;
+				p.connect(g);
+				return p;
+			}
+			var lead = bus(-0.35);
+			var second = bus(0.4);
+			function human(at) {
+				return at + Math.random() * 0.014; /* only later: the audio clock may be at 0 */
+			}
+			function vel(v) {
+				return v * (0.85 + Math.random() * 0.3);
+			}
+			/* size 1 = big rabana, about 1.4 = small rabana */
+			function dhom(at, v, size, dest) {
+				at = human(at);
+				A.tone(118 * size, at, 0.55, { to: 66 * size, glide: 0.35, gain: vel(0.8 * v), attack: 0.002, dest: dest });
+				A.tone(176 * size, at, 0.22, { to: 120 * size, glide: 0.2, gain: vel(0.3 * v), attack: 0.002, dest: dest });
+				A.noise(at, 0.05, { filter: "lowpass", freq: 650, gain: vel(0.45 * v), dest: dest });
+			}
+			function tha(at, v, size, dest) {
+				at = human(at);
+				A.noise(at, 0.07, { filter: "bandpass", freq: 2100 * size, q: 1.6, gain: vel(0.55 * v), dest: dest });
+				A.tone(410 * size, at, 0.07, { to: 360 * size, gain: vel(0.2 * v), attack: 0.001, dest: dest });
+			}
+			function ki(at, v, size, dest) {
+				at = human(at);
+				A.noise(at, 0.035, { filter: "highpass", freq: 2800 * size, gain: vel(0.28 * v), dest: dest });
+			}
+			function gum(at, v, size, dest) {
+				at = human(at);
+				A.tone(150 * size, at, 0.12, { to: 120 * size, gain: vel(0.45 * v), attack: 0.002, dest: dest });
+			}
+			var STROKE = { D: dhom, T: tha, k: ki, G: gum };
+			/* 16 steps per bar; "." is a rest. */
+			var LEAD = {
+				intro: "D...T...D.T.T...",
+				a: "D.Tk D.Tk TkD. TkTk",
+				b: "D.Tk DTkT D.D. TkTk",
+				run: "DkTk DkTk TkTk DTDT",
+			};
+			var FILL = {
+				a: "..k.k.k...k.k.kk",
+				b: ".k.k..kk.k.k..kk",
+				run: "kkkkkkkkkkkkkkkk",
+			};
+			function play(pattern, dest, size, v, step) {
+				pattern = pattern.replace(/ /g, "");
+				for (var i = 0; i < pattern.length; i++) {
+					var fn = STROKE[pattern[i]];
+					if (fn) fn(t + i * step, i % 4 === 0 ? v : v * 0.8, size, dest);
 				}
 			}
-			return t;
+			function bar(leadPattern, fillPattern, step) {
+				play(leadPattern, lead, 1, 1, step);
+				if (fillPattern) play(fillPattern, second, 1.4, 0.7, step);
+				t += 16 * step;
+			}
+			bar(LEAD.intro, null, 0.12);
+			bar(LEAD.a, FILL.a, 0.105);
+			bar(LEAD.b, FILL.b, 0.095);
+			bar(LEAD.run, FILL.run, 0.075);
+			/* Roll: rim strokes from both players, faster and louder, then one hit together. */
+			var gap = 0.06;
+			for (var r = 0; r < 18; r++) {
+				tha(t, 0.5 + r * 0.03, r % 2 ? 1.4 : 1, r % 2 ? second : lead);
+				t += gap;
+				gap = Math.max(0.032, gap * 0.95);
+			}
+			t += 0.04;
+			dhom(t, 1.3, 1, lead);
+			dhom(t + 0.005, 1, 1.4, second);
+			tha(t, 0.9, 1, lead);
+			return t + 0.6;
 		},
 		/* Rathinna: a crackling run of pops with a few louder bangs. Returns the pop times. */
 		rathinna: function (A, t, times) {
@@ -327,6 +396,9 @@
 		c.fill();
 	}
 
+	/* Recorded Asian koel (Koha) call. */
+	var KOHA_CLIP = "Music/koel-bird-sound.mp3";
+
 	FT.defineTheme("aluth_avurudu", {
 		particles: {
 			counts: { low: 28, medium: 55, high: 100 },
@@ -406,12 +478,20 @@
 				},
 			});
 
+			/* One raban pada at a time: clicks while it plays are ignored. */
+			var rabanaUntil = 0;
+			function rabanaPlaying() {
+				return Date.now() < rabanaUntil;
+			}
+
 			s.add("ft-deco ft-rabana", ART.rabana, {
 				title: "Play the rabana",
 				onClick: function (n) {
+					if (rabanaPlaying(this)) return;
 					var c = this.centerOf(n);
 					var end = this.sound(SFX.rabana);
 					var seconds = end && FT.audio.ctx ? end - FT.audio.now() : 1;
+					rabanaUntil = Date.now() + seconds * 1000;
 					/* Keep the drum bouncing for as long as the rhythm plays. */
 					var beats = Math.max(3, Math.round(seconds / 0.3));
 					n.style.setProperty("--beats", beats);
@@ -431,12 +511,20 @@
 					this.say(branch, "කූ... ඕ! Ku-oo!", 1800);
 					var c = this.centerOf(n);
 					this.notes(c.x, c.top, 4, "#1a237e");
-					this.sound(SFX.koha);
+					kohaCall(this, 6);
 					s.later(function () {
 						flyKoha();
 					}, 900);
 				},
 			});
+
+			/* The recorded koel call, cut to `seconds`; the synthesised call if the file cannot play. */
+			function kohaCall(scene, seconds) {
+				if (!FT.audio || !FT.audio.clip) return scene.sound(SFX.koha);
+				FT.audio.clip(KOHA_CLIP, { maxSeconds: seconds }).then(function (played) {
+					if (!played && FT.audio.enabled()) scene.sound(SFX.koha);
+				});
+			}
 
 			s.add("ft-deco ft-tray", ART.tray, {
 				title: "Kavili: Avurudu sweets",
@@ -455,9 +543,7 @@
 							var k = it.spec.kind;
 							this.confetti(x, y, FESTIVE);
 							this.reveal(x, y, sweetSvg(k), SWEETS[k].label);
-							if (flyKoha()) this.sound(function (A, t) {
-								SFX.koha(A, t + 0.3, 2);
-							});
+							if (flyKoha()) kohaCall(this, 4);
 						},
 					});
 				},

@@ -32,7 +32,7 @@ Every theme keeps its top garland within the top 14px of the screen, so page hea
 - Erabadu flowers and petals fall with golden sparkles. A gok kola string with bells runs along the top, with a liya-pata border along the bottom.
 - **Milk pot on the hearth:** the milk boils over with a bubbling sound, and greetings appear in Sinhala, Tamil and English.
 - **Rathinna:** the firecracker string pops from the bottom up, with crackling sound, sparks and smoke.
-- **Rabana:** the drum plays a festive rabana rhythm, with ripples and music notes.
+- **Rabana:** plays a raban pada of about 8 seconds (two players, big and small rabana, speeding up to a roll and a final hit), with ripples and music notes.
 - **Kavili tray:** traditional sweets burst out (kokis, kevum, kiribath, aluwa, mun kavum, athirasa, banana). Open one to see its name, and the Koha flies across the sky.
 - **Koha on the Erabadu branch:** it sings its "ku-oo" call and flies around.
 - **Pahana:** the lamp flame glows brighter.
@@ -55,7 +55,7 @@ Falling stars. The mosque and crescent glow with greetings in English, Arabic an
 
 ### Sounds
 
-All sounds are generated in the browser with the Web Audio API, so the app ships no audio files. They play only when someone clicks. The Administrator can switch them off with **Play Sounds**, and each user can mute them with the speaker button.
+Most sounds are generated in the browser with the Web Audio API. Two are recordings in `public/Music/`: Santa's "Ho ho ho, Merry Christmas" (`santa-sound.mp3`, by voicebosch on Pixabay) and the Koha's call (`koel-bird-sound.mp3`, cut to a few seconds per click). If a recording cannot play, the generated sound plays instead. Sounds play only when someone clicks. The Administrator can switch them off with **Play Sounds**, and each user can mute them with the speaker button.
 
 Each user can hide the effects with the small snowflake button in the bottom-left corner. The choice is saved in their browser. If the browser is set to reduce motion, the decorations stay but the falling items and flights are turned off.
 

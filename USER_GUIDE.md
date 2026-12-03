@@ -118,7 +118,7 @@ Most decorations react when you click them. Things that fly out (gifts, candy, s
 | --- | --- |
 | **Milk pot on the hearth** | The milk boils over with a bubbling sound. A New Year greeting appears in Sinhala, Tamil or English, changing with each click. |
 | **Rathinna** (firecracker string) | The firecrackers pop one by one from the bottom up, with sparks, smoke and a crackling sound. The string comes back a few seconds later. |
-| **Rabana** | The drum plays a festive rabana rhythm with ripples and music notes. |
+| **Rabana** | Plays a raban pada of about 8 seconds: two players, a big and a small rabana, speeding up to a roll and a final hit, with ripples and music notes. Clicks while it plays are ignored. |
 | **Koha** (bird on the Erabadu branch) | It sings its "ku-oo" call and flies around the screen. |
 | **Kavili tray** | Avurudu sweets burst out: kokis, kevum, kiribath, aluwa, mun kavum, athirasa and bananas. |
 | **A sweet** | Its name appears in Sinhala and English, and the Koha flies across the sky. |

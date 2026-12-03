@@ -152,3 +152,18 @@ class TestFestivalThemeInjector(IntegrationTestCase):
 		response = make_response()
 		injector.inject_theme(response, None)
 		self.assertEqual(response.get_data(as_text=True), PAGE)
+
+	def test_recorded_sound_clips_exist(self):
+		"""Every MP3 a theme plays (e.g. Santa's voice, the Koha call) must ship in public/."""
+		import re
+
+		public = os.path.join(os.path.dirname(injector.__file__), "public")
+		themes_dir = os.path.join(public, "js", "themes")
+		clips = set()
+		for name in os.listdir(themes_dir):
+			with open(os.path.join(themes_dir, name)) as f:
+				clips.update(re.findall(r'"([\w/.-]+\.mp3)"', f.read()))
+		self.assertIn("Music/santa-sound.mp3", clips)
+		self.assertIn("Music/koel-bird-sound.mp3", clips)
+		for clip in clips:
+			self.assertTrue(os.path.isfile(os.path.join(public, clip)), clip)
